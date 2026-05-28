@@ -3,18 +3,10 @@ name: Build MikroTech EXE
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-      - master
-    paths:
-      - "MikroTech.py"
-      - "MikroTech.spec"
-      - "mikrotech_version_info.txt"
-      - "MikroTech.ico"
-      - "mikrotech_ui_tokens.json"
-      - "MikroTech/**"
-      - "build_mikrotech_exe.bat"
-      - ".github/workflows/build-mikrotech-exe.yml"
+    branches: [main, master]
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
   build-windows-exe:
@@ -22,10 +14,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -50,11 +42,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MikroTech-exe
-          path: |
-            MikroTech/MikroTech.exe
-            MikroTech/Config/**
-            MikroTech/Reports/**
-            MikroTech/Runtime/**
-            MikroTech/Temp/**
-            MikroTech/Tools/**
+          path: MikroTech/MikroTech.exe
           if-no-files-found: error

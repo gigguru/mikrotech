@@ -4,20 +4,26 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_submodules
 
 block_cipher = None
-hiddenimports = collect_submodules('encodings')
+hiddenimports = collect_submodules("encodings")
 
 project_root = Path.cwd()
-datas = [
-    (str(project_root / "MikroTech" / "Config"), "MikroTech/Config"),
-    (str(project_root / "MikroTech" / "Reports"), "MikroTech/Reports"),
-    (str(project_root / "MikroTech" / "Tools"), "MikroTech/Tools"),
-    (str(project_root / "MikroTech" / "Runtime"), "MikroTech/Runtime"),
-    (str(project_root / "MikroTech" / "Temp"), "MikroTech/Temp"),
-    (str(project_root / "mikrotech_ui_tokens.json"), "."),
+
+wanted_datas = [
+    (project_root / "MikroTech" / "Config", "MikroTech/Config"),
+    (project_root / "MikroTech" / "Reports", "MikroTech/Reports"),
+    (project_root / "MikroTech" / "Tools", "MikroTech/Tools"),
+    (project_root / "MikroTech" / "Runtime", "MikroTech/Runtime"),
+    (project_root / "MikroTech" / "Temp", "MikroTech/Temp"),
+    (project_root / "mikrotech_ui_tokens.json", "."),
 ]
 
+datas = []
+for src, dest in wanted_datas:
+    if src.exists():
+        datas.append((str(src), dest))
+
 a = Analysis(
-    ['MikroTech.py'],
+    ["MikroTech.py"],
     pathex=[],
     binaries=[],
     datas=datas,
@@ -31,6 +37,7 @@ a = Analysis(
     cipher=block_cipher,
     noarchive=False,
 )
+
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
 exe = EXE(
@@ -40,7 +47,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='MikroTech',
+    name="MikroTech",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -49,10 +56,6 @@ exe = EXE(
     runtime_tmpdir=None,
     console=True,
     disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
-    icon='MikroTech.ico',
-    version='mikrotech_version_info.txt',
+    icon="MikroTech.ico",
+    version="mikrotech_version_info.txt",
 )

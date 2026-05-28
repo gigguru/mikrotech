@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "theme": "TechSuiteParity",
+  "colors": {
+    "bg_app": "#e9edf0",
+    "bg_panel": "#f4f6f8",
+    "bg_surface": "#ffffff",
+    "nav_teal": "#2b9db2",
+    "accent_teal": "#14b3b3",
+    "accent_teal_dark": "#0c9b9b",
+    "text_primary": "#2b2f33",
+    "text_muted": "#5f6770",
+    "text_light": "#ffffff",
+    "border_light": "#d6dce2",
+    "border_mid": "#bec7d0",
+    "status_green": "#1b8f3a",
+    "status_yellow": "#ad8b00",
+    "status_red": "#c62828"
+  },
+  "typography": {
+    "font_family": "Segoe UI",
+    "title_xl": {"size": 42, "weight": "bold"},
+    "title_l": {"size": 30, "weight": "bold"},
+    "title_m": {"size": 24, "weight": "bold"},
+    "section": {"size": 16, "weight": "bold"},
+    "body": {"size": 13, "weight": "normal"},
+    "body_l": {"size": 15, "weight": "normal"},
+    "caption": {"size": 11, "weight": "normal"}
+  },
+  "spacing": {
+    "app_padding": 20,
+    "section_gap": 16,
+    "control_gap": 10,
+    "row_gap": 6,
+    "card_padding": 14
+  },
+  "layout": {
+    "window_default": {"width": 1320, "height": 820},
+    "nav_width": 170,
+    "right_panel_width": 360,
+    "header_height": 70,
+    "progress_ring_diameter": 420
+  },
+  "controls": {
+    "button_primary": {
+      "bg": "#14b3b3",
+      "fg": "#ffffff",
+      "border": "#14b3b3",
+      "hover_bg": "#0c9b9b",
+      "disabled_bg": "#b7c6c8",
+      "height": 38,
+      "radius": 0
+    },
+    "button_outline": {
+      "bg": "#ffffff",
+      "fg": "#14b3b3",
+      "border": "#14b3b3",
+      "hover_bg": "#f2fbfb",
+      "height": 34,
+      "radius": 0
+    },
+    "input": {
+      "bg": "#ffffff",
+      "fg": "#2b2f33",
+      "border": "#bec7d0",
+      "height": 30
+    },
+    "list_item": {
+      "height": 32,
+      "selected_bg": "#14b3b3",
+      "selected_fg": "#ffffff",
+      "hover_bg": "#e8f7f7"
+    }
+  }
+}
